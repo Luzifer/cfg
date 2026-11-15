@@ -421,6 +421,12 @@
 # NOTE: It might be helpful to run dunst -print in a terminal in order
 # to find fitting options for rules.
 
+[ignore_chromium_background_push]
+  appname = "Chromium"
+  body = "*This site has been updated in the background."
+  skip_display = true
+  history_ignore = true
+
 [youtube_page_changes]
   appname = "Chromium"
   body = "*youtube.com*"
