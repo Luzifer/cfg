@@ -4,16 +4,19 @@ set -euo pipefail
 source ~/bin/script_framework.sh
 
 outdir=${1:-}
-context=${2:-luzifer@private}
+context=${2:-}
 
 [[ -n "${outdir}" ]] || fail "Usage: $(basename "$0") <outdir> [context]"
 
 step "Creating output directory..."
 mkdir -p "${outdir}"
 
+kubectl_opts=()
+[[ -z "${context}" ]] || kubectl_opts+=(--context "${context}")
+
 step "Fetching images used in active pods..."
 images=($(
-  kubectl --context "${context}" get -A pods -o yaml |
+  kubectl "${kubectl_opts[@]}" get -A pods -o yaml |
     yq '.items[] | (.spec.initContainers // []) + (.spec.containers // []) | .[] | .image' |
     sort -u
 ))
