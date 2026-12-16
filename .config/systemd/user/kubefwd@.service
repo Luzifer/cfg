@@ -2,8 +2,9 @@
 Description=kubectl port-foward as a service
 
 [Service]
+Environment=VAULT_ADDR=https://vault.luzifer.io
 EnvironmentFile=%h/.config/kubefwd.service.d/%i.conf
-ExecStart=kubectl -n ${NAMESPACE} port-forward ${TARGET} ${TARGET_PORT}:${LOCAL_PORT}
+ExecStart=%h/bin/with-vault-k8s private kubectl -n ${NAMESPACE} port-forward ${TARGET} ${TARGET_PORT}:${LOCAL_PORT}
 Restart=on-failure
 RestartSec=5
 
