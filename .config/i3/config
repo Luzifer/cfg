@@ -164,6 +164,8 @@ exec dex -ae i3
 
 # Run XSSLock
 exec --no-startup-id xss-lock -- systemctl --user start --wait lock.service
+# Run Polkit-Mate agent
+exec --no-startup-id /usr/lib/mate-polkit/polkit-mate-authentication-agent-1
 
 bar {
   position top
