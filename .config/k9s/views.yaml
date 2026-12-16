@@ -5,5 +5,7 @@ views:
       - NAME
       - READY
       - SECRET
+      - PKA:.spec.privateKey.algorithm
+      - PKS:.spec.privateKey.size
       - EXPIRES:.status.notAfter
       - AGE
