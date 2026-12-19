@@ -1,3 +1,4 @@
+local hostname = io.popen("hostname"):read("*l")
 local mod = "SUPER"
 local terminal = "alacritty"
 
@@ -11,11 +12,12 @@ hl.monitor({
 
 -- Environment
 hl.env("XCURSOR_SIZE", "24")
+hl.env("HOSTNAME", hostname)
 hl.env("HYPRCURSOR_SIZE", "24")
 
 -- Autostart
 hl.on("hyprland.start", function()
-  hl.exec_cmd("env HOSTNAME=$(hostname) noctalia")
+  hl.exec_cmd("noctalia")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   hl.exec_cmd("dex -ae Hyprland")
 end)
@@ -218,3 +220,9 @@ hl.window_rule({
   workspace = "name:mon silent",
 })
 
+-- Load system specific configuration
+local file = io.open(os.getenv("HOME") .. "/.config/hypr/hosts/" .. hostname .. ".lua", "r")
+if file then
+  file:close()
+  require("hosts/" .. hostname)
+end
