@@ -4,5 +4,11 @@ set -euo pipefail
 ws=$(short_path)
 
 vscodium-electron "$(pwd)"
-sleep 1
-i3-msg "move workspace ${ws}; workspace ${ws}"
+
+sleep 1 # Allow window to settle
+
+if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+  hyprctl dispatch "hl.dsp.window.move({workspace=\"name:${ws}\",follow=true})"
+else
+  i3-msg "move workspace ${ws}; workspace ${ws}"
+fi
