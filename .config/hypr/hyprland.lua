@@ -83,6 +83,7 @@ hl.bind(mod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
 
 -- Screenshot
 hl.bind(mod .. " + P", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("noctalia msg screenshot-window"))
 
 -- Named workspaces
 hl.bind("Pause", hl.dsp.focus({workspace="name:comms"}))
