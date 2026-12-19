@@ -1,5 +1,0 @@
-[Unit]
-Description=Lock screen and stop services
-
-[Service]
-ExecStart=%h/bin/lock
