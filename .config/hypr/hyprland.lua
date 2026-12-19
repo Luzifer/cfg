@@ -64,7 +64,7 @@ hl.config({
 
   input = {
     kb_layout = "us,de",
-    kb_options = "grp:caps_toggle",
+    kb_options = "grp:caps_toggle,compose:ralt",
       follow_mouse = 1,
 
       touchpad = {
