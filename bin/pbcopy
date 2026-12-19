@@ -1,4 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-exec xclip -selection c -i "$@"
+declare -A cmds=(
+  [copy]="xclip -selection c -i"
+  [paste]="xclip -selection c -o"
+)
+
+if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+  cmds=(
+    [copy]="wl-copy"
+    [paste]="wl-paste --no-newline"
+  )
+fi
+
+case "$(basename "$0")" in
+pbcopy)
+  exec ${cmds["copy"]} "$@"
+  ;;
+pbpaste)
+  exec ${cmds["paste"]} "$@"
+  ;;
+esac
