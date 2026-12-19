@@ -1,0 +1,4 @@
+[shell.panel]
+control_center_placement = "attached"
+control_center_position = "top_right"
+open_near_click_control_center = false
