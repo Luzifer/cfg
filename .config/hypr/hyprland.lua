@@ -183,7 +183,7 @@ hl.bind(mod .. " + SHIFT + C",
   hl.dsp.exec_cmd("hyprctl reload"))
 
 hl.bind(mod .. " + SHIFT + E",
-  hl.dsp.exec_cmd("noctalia ipc call sessionMenu toggle"))
+  hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
 
 -- Multimedia keys
 local multimedia = {
