@@ -1,5 +1,6 @@
 [Service]
-ExecStart=/usr/bin/ssh-agent -D -a "${HOME}/.ssh/ssh_auth_sock"
+ExecStartPre=-/usr/bin/rm -f %h/.ssh/ssh_auth_sock
+ExecStart=/usr/bin/ssh-agent -D -a "%h/.ssh/ssh_auth_sock"
 
 [Install]
 WantedBy=default.target
