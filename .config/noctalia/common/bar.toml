@@ -3,7 +3,7 @@ order = ["default"]
 
 [bar.default]
 position = "top"
-thickness = 22
+thickness = 25
 reserve_space = true
 auto_hide = false
 
