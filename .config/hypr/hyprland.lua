@@ -17,9 +17,10 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- Autostart
 hl.on("hyprland.start", function()
+  hl.exec_cmd("dex -ae Hyprland")
   hl.exec_cmd("noctalia")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
-  hl.exec_cmd("dex -ae Hyprland")
+  hl.exec_cmd("udiskie")
 end)
 
 -- Configuration
