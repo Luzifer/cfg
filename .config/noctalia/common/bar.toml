@@ -1,0 +1,37 @@
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+thickness = 22
+reserve_space = true
+auto_hide = false
+
+background_opacity = 1.0
+compositor_blur = false
+shadow = false
+border_width = 0
+
+radius = 0
+concave_edge_corners = false
+margin_ends = 0
+margin_edge = 0
+padding = 2
+widget_spacing = 12
+
+scale = 1
+font_scale = 1.0
+font_weight = 400
+font_family = "DejaVu Sans Mono"
+
+capsule = false
+capsule_radius = 0
+color = "#cccccc"
+
+start = ["workspaces"]
+center = []
+end = [
+  "clock",
+  "tray",
+  "control-center",
+]
