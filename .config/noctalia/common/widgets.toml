@@ -1,0 +1,36 @@
+[widget.clock]
+format = "{:%a %Y-%m-%d %H:%M:%S}"
+show_glyph = false
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+visualization = "none"
+
+[widget.disk]
+type = "sysmon"
+stat = "disk_used_pct"
+path = "/"
+visualization = "none"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+visualization = "none"
+
+[widget.temperature]
+type = "sysmon"
+stat = "cpu_temp"
+visualization = "none"
+
+[widget.workspaces]
+style = "regular"
+show_labels = true
+label_source = "name"
+max_label_chars = 20
+hide_when_empty = true
+active_pill_size = 1.0
+inactive_pill_size = 1.0
+focused_color = "#4c7899"
+occupied_color = "#333333"
+urgent_color = "#900000"

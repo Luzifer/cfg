@@ -1,0 +1,15 @@
+[desktop_widgets]
+enabled = false
+
+[include]
+autoload = true
+files = [
+  "common/",
+  "hosts/${HOSTNAME}/",
+]
+
+[theme]
+builtin = "Ayu"
+community_palette = "Paradise"
+source = "wallpaper"
+wallpaper_scheme = "vibrant"
