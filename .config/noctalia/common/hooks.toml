@@ -1,0 +1,9 @@
+[hooks]
+session_locked = [
+  "pactl set-sink-mute @DEFAULT_SINK@ true || true",
+  "pactl set-source-mute @DEFAULT_SOURCE@ true || true",
+]
+
+session_unlocked = [
+  "pactl set-sink-mute @DEFAULT_SINK@ false || true",
+]
