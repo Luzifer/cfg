@@ -20,10 +20,14 @@ chmod 0700 ${HELPER}
 trap "rm ${HELPER}" EXIT
 
 cat -s <<EOF >${HELPER}
-#!/bin/bash -eu
-export -n DISPLAY
-vault read -field=private "secret/ssh-key/\$1" | exec ssh-add -t 3600 -
+#!/usr/bin/env bash
+set -eu
+exec vault read -field=passphrase "secret/ssh-key/\${KEY_NAME}"
 EOF
+
+# Set our helper for ssh-askpass and force ssh-add to use it
+export SSH_ASKPASS=${HELPER}
+export SSH_ASKPASS_REQUIRE=force
 
 for KEY_NAME in $@; do
   fingerprint=$(vault read -field=public "/secret/ssh-key/$1" | ssh-keygen -l -f -)
@@ -34,23 +38,11 @@ for KEY_NAME in $@; do
     continue
   fi
 
-  # Retrieve key from LastPass
-  PWD=$(vault read -field=passphrase "secret/ssh-key/${KEY_NAME}")
-  # In case LastPass exitted non-zero we have no password
-  if ! [ $? -eq 0 ]; then
-    error "[${KEY_NAME}] Unable to get password. Not trying to unlock."
-    continue
-  fi
+  # Make keyname available to ask-pass script
+  export KEY_NAME
 
-  # Fill password to ssh-add utility
-  expect <<EOF >/dev/null
-spawn ${HELPER} ${KEY_NAME}
-
-expect "Enter passphrase"
-send "$PWD\n"
-
-expect "added:" {exit 0} timeout {exit 1}
-EOF
+  # Spawn the real key addition
+  vault read -field=private "secret/ssh-key/${KEY_NAME}" | ssh-add -q -t 3600 -
 
   if [ $? -eq 0 ]; then
     info "[${KEY_NAME}] Should be loaded by now."
