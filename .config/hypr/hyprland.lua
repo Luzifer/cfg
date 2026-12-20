@@ -83,6 +83,7 @@ hl.config({
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 hl.bind(mod .. " + space", hl.dsp.exec_cmd("~/bin/i3-rofi"))
+hl.bind(mod .. " + I", hl.dsp.exec_cmd("~/bin/hypr-quickcmd"))
 
 -- Lock screen
 hl.bind(mod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
