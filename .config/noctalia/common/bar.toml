@@ -17,7 +17,7 @@ concave_edge_corners = false
 margin_ends = 0
 margin_edge = 0
 padding = 2
-widget_spacing = 12
+widget_spacing = 15
 
 scale = 1
 font_scale = 1.0
