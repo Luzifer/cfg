@@ -25,8 +25,12 @@ end)
 
 -- Configuration
 hl.config({
+  dwindle = {
+    preserve_split = true,
+  },
+
   general = {
-    layout = "master",
+    layout = "dwindle",
     gaps_in = 0,
     gaps_out = 0,
     border_size = 2,
@@ -61,6 +65,7 @@ hl.config({
   misc = {
     force_default_wallpaper = 0,
     disable_hyprland_logo = true,
+    middle_click_paste = true,
   },
 
   input = {
@@ -85,6 +90,9 @@ hl.bind(mod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
 -- Screenshot
 hl.bind(mod .. " + P", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("noctalia msg screenshot-window"))
+
+hl.bind(mod .. " + H", hl.dsp.layout("preselect r"))
+hl.bind(mod .. " + V", hl.dsp.layout("preselect d"))
 
 -- Named workspaces
 hl.bind("Pause", hl.dsp.focus({workspace="name:comms"}))
