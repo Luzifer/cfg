@@ -94,13 +94,6 @@ hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("noctalia msg screenshot-window")
 hl.bind(mod .. " + H", hl.dsp.layout("preselect r"))
 hl.bind(mod .. " + V", hl.dsp.layout("preselect d"))
 
--- Named workspaces
-hl.bind("Pause", hl.dsp.focus({workspace="name:comms"}))
-hl.bind("SHIFT + Pause", hl.dsp.window.move({workspace="name:comms", follow=false}))
-
-hl.bind("Scroll_Lock", hl.dsp.focus({workspace="name:obs"}))
-hl.bind("SHIFT + Scroll_Lock", hl.dsp.window.move({workspace="name:obs", follow=false}))
-
 -- Window management
 hl.bind(mod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({
