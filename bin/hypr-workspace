@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+source ~/bin/script_framework.sh
+
+name=${1:-}
+[[ -n ${name} ]] || fail "Usage: $(basename $0) <name>"
+
+myid=$(hyprctl workspaces -j | jq '(map(.id | select(50000 < . and . < 60000)) | max // 50000) + 1')
+exec hyprctl --batch "dispatch hl.dsp.focus({ workspace=\"${myid}\" }); dispatch hl.dsp.workspace.rename({ workspace=\"${myid}\", name=\"${name}\" })"

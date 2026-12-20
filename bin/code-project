@@ -1,20 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ws=$(short_path)
+ws=$(short_path -e1)
 
 vscodium-electron "$(pwd)"
 
 sleep 1 # Allow window to settle
 
 if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
-  statefile="${XDG_RUNTIME_DIR}/code-project.wsid"
-
-  lastid=$(cat "${statefile}" || printf "99000")
-  myid=$((lastid + 1))
-
-  printf "%d" "${myid}" >"${statefile}"
-
+  myid=$(hyprctl workspaces -j | jq '(map(.id | select(. > 99000)) | max // 99000) + 1')
   hyprctl --batch "dispatch hl.dsp.window.move({ workspace=\"${myid}\", follow=true }); dispatch hl.dsp.workspace.rename({ workspace=\"${myid}\", name=\"${ws}\" })"
 else
   i3-msg "move workspace ${ws}; workspace ${ws}"
