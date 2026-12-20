@@ -220,16 +220,6 @@ hl.bind("XF86AudioMicMute",
   hl.dsp.exec_cmd("noctalia msg mic-mute"),
   { locked = true })
 
--- Window assignments
-hl.window_rule({
-  name = "monitoring-dashboard",
-  match = {
-    class = "[Cc]hromium",
-    title = "Knut-Gaming - Dashboards",
-  },
-  workspace = "name:mon silent",
-})
-
 -- Load system specific configuration
 local file = io.open(os.getenv("HOME") .. "/.config/hypr/hosts/" .. hostname .. ".lua", "r")
 if file then
