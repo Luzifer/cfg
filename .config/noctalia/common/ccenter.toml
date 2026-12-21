@@ -1,0 +1,9 @@
+[control_center.calendar]
+show_events_card = false
+show_week_numbers = true
+show_events_location = false
+hide_past_events = false
+past_events_threshold_minutes = 30
+
+[control_center.media]
+show_visualizer = false
