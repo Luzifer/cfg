@@ -86,6 +86,7 @@ hl.bind(mod .. " + space", hl.dsp.exec_cmd("~/bin/i3-rofi"))
 hl.bind(mod .. " + I", hl.dsp.exec_cmd("~/bin/hypr-quickcmd"))
 
 -- Lock screen
+hl.bind(mod .. " + C", hl.dsp.exec_cmd("noctalia msg caffeine-toggle"))
 hl.bind(mod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
 
 -- Screenshot
