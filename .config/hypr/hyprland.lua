@@ -27,6 +27,7 @@ end)
 hl.config({
   dwindle = {
     preserve_split = true,
+    smart_resizing = false,
   },
 
   general = {
@@ -34,7 +35,8 @@ hl.config({
     gaps_in = 0,
     gaps_out = 0,
     border_size = 2,
-    resize_on_border = true,
+    resize_on_border = false,
+    extend_border_grab_area = 0,
 
     col = {
       active_border = "rgb(4c7899)",
