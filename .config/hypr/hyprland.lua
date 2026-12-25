@@ -79,6 +79,10 @@ hl.config({
         natural_scroll = false,
       },
   },
+
+  render = {
+    cm_auto_hdr = 0,
+  },
 })
 
 -- Applications
